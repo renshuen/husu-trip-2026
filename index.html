@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沪苏七日之旅 2026</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background:#1a1a2e; }
+#app { display:flex; height:100vh; }
+#map { flex:1; min-width:0; }
+#sidebar { width:420px; background:#16213e; color:#eee; overflow-y:auto; display:flex; flex-direction:column; }
+#header { padding:24px 20px 16px; border-bottom:1px solid #0f3460; }
+#header h1 { font-size:22px; font-weight:700; color:#fff; margin-bottom:4px; }
+#header .sub { font-size:13px; color:#8899aa; }
+#days { flex:1; overflow-y:auto; padding:12px; }
+.day-card { background:#1a1a2e; border-radius:12px; margin-bottom:12px; overflow:hidden; cursor:pointer; transition: all 0.2s; border-left:4px solid transparent; }
+.day-card:hover { transform:translateX(2px); }
+.day-card.active { border-left-color:#e94560; }
+.day-header { display:flex; align-items:center; padding:14px 16px; gap:12px; }
+.day-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+.day-info { flex:1; min-width:0; }
+.day-info .day-title { font-size:14px; font-weight:600; color:#fff; }
+.day-info .day-city { font-size:12px; color:#8899aa; margin-top:2px; }
+.day-stops { padding:0 16px 14px 40px; display:none; }
+.day-card.active .day-stops { display:block; }
+.stop-item { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-top:1px solid #0f3460; }
+.stop-item:first-child { border-top:none; }
+.stop-icon { width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; background:#0f3460; }
+.stop-detail { flex:1; min-width:0; }
+.stop-detail .stop-name { font-size:13px; font-weight:600; color:#fff; }
+.stop-detail .stop-time { font-size:11px; color:#e94560; margin-top:2px; }
+.stop-detail .stop-note { font-size:11px; color:#8899aa; margin-top:2px; line-height:1.4; }
+.legend { padding:16px 20px; border-top:1px solid #0f3460; font-size:11px; color:#667; }
+.icon-emoji { font-size:16px; line-height:1; }
+
+/* Custom leaflet overrides */
+.leaflet-popup-content { font-family: inherit; font-size:13px; line-height:1.5; }
+.leaflet-popup-content b { font-size:14px; }
+.route-label { background:none; border:none; font-weight:700; font-size:11px; color:#fff; text-shadow:0 0 4px rgba(0,0,0,0.8); white-space:nowrap; }
+
+@media (max-width: 768px) {
+  #app { flex-direction:column; }
+  #sidebar { width:100%; max-height:45vh; }
+  #map { height:55vh; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="map"></div>
+  <div id="sidebar">
+    <div id="header">
+      <h1>沪苏七日之旅 2026</h1>
+      <div class="sub">6月1日 — 6月7日 · 上海 & 苏州</div>
+    </div>
+    <div id="days"></div>
+    <div class="legend">点击每天卡片查看详细行程 · 点击地图标记查看详情</div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const days = [
+  {
+    "day": "6/1（周一）",
+    "label": "Day 1",
+    "city": "上海",
+    "color": "#E74C3C",
+    "stops": [
+      {
+        "name": "上海虹桥T1",
+        "lat": 31.198,
+        "lng": 121.326,
+        "icon": "plane",
+        "time": "15:20 抵达",
+        "note": "MF8194 呼和浩特→上海"
+      },
+      {
+        "name": "桔子酒店（北外滩新华医院店）",
+        "lat": 31.279,
+        "lng": 121.524,
+        "icon": "hotel",
+        "time": "16:40 入住",
+        "note": "控江路2061号 · 豪华家庭房"
+      },
+      {
+        "name": "北外滩滨江",
+        "lat": 31.252,
+        "lng": 121.492,
+        "icon": "walk",
+        "time": "18:00-20:30",
+        "note": "散步·对望陆家嘴夜景·晚餐"
+      }
+    ]
+  },
+  {
+    "day": "6/2（周二）",
+    "label": "Day 2",
+    "city": "上海",
+    "color": "#E67E22",
+    "stops": [
+      {
+        "name": "桔子酒店",
+        "lat": 31.279,
+        "lng": 121.524,
+        "icon": "hotel",
+        "time": "08:15 出门",
+        "note": "提早早餐出发"
+      },
+      {
+        "name": "上海天文馆",
+        "lat": 30.913,
+        "lng": 121.923,
+        "icon": "museum",
+        "time": "10:50-15:30",
+        "note": "临港·世界最大天文馆·4.5小时深度游·30元"
+      },
+      {
+        "name": "桔子酒店",
+        "lat": 31.279,
+        "lng": 121.524,
+        "icon": "hotel",
+        "time": "17:30 返回",
+        "note": "轻松晚餐·早休息"
+      }
+    ]
+  },
+  {
+    "day": "6/3（周三）",
+    "label": "Day 3",
+    "city": "上海",
+    "color": "#F1C40F",
+    "stops": [
+      {
+        "name": "田子坊",
+        "lat": 31.208,
+        "lng": 121.468,
+        "icon": "shop",
+        "time": "09:30-11:30",
+        "note": "石库门弄堂·打浦桥站1号口"
+      },
+      {
+        "name": "福佑门小商品市场",
+        "lat": 31.227,
+        "lng": 121.491,
+        "icon": "shop",
+        "time": "11:30-13:30",
+        "note": "福佑路427号·豫园站1号口步行8分钟"
+      },
+      {
+        "name": "城隍庙",
+        "lat": 31.228,
+        "lng": 121.4915,
+        "icon": "food",
+        "time": "13:30-14:30",
+        "note": "午餐·南翔小笼包"
+      },
+      {
+        "name": "南京路步行街",
+        "lat": 31.236,
+        "lng": 121.475,
+        "icon": "shop",
+        "time": "15:00-17:00",
+        "note": "上海最繁华商业街"
+      },
+      {
+        "name": "外滩",
+        "lat": 31.24,
+        "lng": 121.49,
+        "icon": "view",
+        "time": "18:30-20:30",
+        "note": "历史建筑群·华灯初上"
+      }
+    ]
+  },
+  {
+    "day": "6/4（周四）",
+    "label": "Day 4",
+    "city": "上海→苏州",
+    "color": "#2ECC71",
+    "stops": [
+      {
+        "name": "上海站",
+        "lat": 31.253,
+        "lng": 121.455,
+        "icon": "train",
+        "time": "10:00 出发",
+        "note": "G字头高铁→苏州·约30分钟·约35元"
+      },
+      {
+        "name": "奇遇派空中度假庭院",
+        "lat": 31.319,
+        "lng": 120.596,
+        "icon": "hotel",
+        "time": "约12:00",
+        "note": "山塘街石路地铁站店·入住小憩"
+      },
+      {
+        "name": "寒山寺/枫桥",
+        "lat": 31.312,
+        "lng": 120.58,
+        "icon": "temple",
+        "time": "14:00-16:00",
+        "note": "打车约20元"
+      },
+      {
+        "name": "虎丘",
+        "lat": 31.336,
+        "lng": 120.576,
+        "icon": "temple",
+        "time": "16:30-18:00",
+        "note": "打车约15元·淡季60元"
+      },
+      {
+        "name": "山塘街",
+        "lat": 31.319,
+        "lng": 120.601,
+        "icon": "view",
+        "time": "18:30-20:30",
+        "note": "画舫水巷·苏帮菜晚宴·步行即到"
+      }
+    ]
+  },
+  {
+    "day": "6/5（周五）",
+    "label": "Day 5",
+    "city": "苏州",
+    "color": "#3498DB",
+    "stops": [
+      {
+        "name": "拙政园",
+        "lat": 31.325,
+        "lng": 120.63,
+        "icon": "garden",
+        "time": "09:00-11:30",
+        "note": "中国四大名园之首·旺季80元·打车约12元"
+      },
+      {
+        "name": "苏州博物馆",
+        "lat": 31.3255,
+        "lng": 120.6305,
+        "icon": "museum",
+        "time": "12:00-14:30",
+        "note": "步行5分钟·贝聿铭设计·免费"
+      },
+      {
+        "name": "平江路",
+        "lat": 31.318,
+        "lng": 120.635,
+        "icon": "walk",
+        "time": "15:00-17:30",
+        "note": "漫步·临水茶馆·碧螺春+苏式糕点"
+      },
+      {
+        "name": "耦园 / 狮子林",
+        "lat": 31.315,
+        "lng": 120.638,
+        "icon": "garden",
+        "time": "18:00-20:00",
+        "note": "赏假山·晚餐·步行可达"
+      }
+    ]
+  },
+  {
+    "day": "6/6（周六）",
+    "label": "Day 6",
+    "city": "苏州→上海",
+    "color": "#9B59B6",
+    "stops": [
+      {
+        "name": "留园 / 西园寺",
+        "lat": 31.317,
+        "lng": 120.592,
+        "icon": "garden",
+        "time": "09:00-11:30",
+        "note": "礼佛祈福·打车约15元·留园55元"
+      },
+      {
+        "name": "观前街",
+        "lat": 31.313,
+        "lng": 120.623,
+        "icon": "shop",
+        "time": "12:00-17:30",
+        "note": "苏帮菜午餐+伴手礼采购"
+      },
+      {
+        "name": "苏州站",
+        "lat": 31.332,
+        "lng": 120.606,
+        "icon": "train",
+        "time": "约18:00 出发",
+        "note": "G字头高铁返沪·约30分钟"
+      },
+      {
+        "name": "上海站",
+        "lat": 31.253,
+        "lng": 121.455,
+        "icon": "train",
+        "time": "约19:00 抵达",
+        "note": ""
+      },
+      {
+        "name": "雲和夜泊酒店（浦东国际机场店）",
+        "lat": 31.135,
+        "lng": 121.79,
+        "icon": "hotel",
+        "time": "约20:00-21:00",
+        "note": "秋亭路128弄·打车约60-80分钟·180-220元"
+      }
+    ]
+  },
+  {
+    "day": "6/7（周日）",
+    "label": "Day 7",
+    "city": "上海→吉隆坡",
+    "color": "#1ABC9C",
+    "stops": [
+      {
+        "name": "雲和夜泊酒店",
+        "lat": 31.135,
+        "lng": 121.79,
+        "icon": "hotel",
+        "time": "08:30-10:00",
+        "note": "悠闲早餐"
+      },
+      {
+        "name": "浦东机场T1",
+        "lat": 31.144,
+        "lng": 121.808,
+        "icon": "plane",
+        "time": "10:50 抵达",
+        "note": "打车约20分钟·40-50元·FM865 13:40→吉隆坡"
+      }
+    ]
+  }
+];
+
+// Initialize map
+const map = L.map('map').setView([31.22, 121.35], 9);
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+  maxZoom: 19
+}).addTo(map);
+
+const iconMap = {
+  plane: '✈️', hotel: '🏨', walk: '🚶', museum: '🏛️', shop: '🛍️',
+  food: '🍜', view: '🌃', train: '🚄', temple: '🛕', garden: '🌿'
+};
+
+const dayLayers = [];
+const allMarkers = [];
+
+// Build sidebar
+const daysEl = document.getElementById('days');
+days.forEach((day, di) => {
+  // Sidebar card
+  const card = document.createElement('div');
+  card.className = 'day-card' + (di === 0 ? ' active' : '');
+  card.innerHTML = `
+    <div class="day-header" data-day="${di}">
+      <div class="day-dot" style="background:${day.color}"></div>
+      <div class="day-info">
+        <div class="day-title">${day.label} · ${day.day}</div>
+        <div class="day-city">${day.city}</div>
+      </div>
+    </div>
+    <div class="day-stops">
+      ${day.stops.map((s, si) => `
+        <div class="stop-item">
+          <div class="stop-icon"><span class="icon-emoji">${iconMap[s.icon] || '📍'}</span></div>
+          <div class="stop-detail">
+            <div class="stop-name">${s.name}</div>
+            <div class="stop-time">${s.time}</div>
+            ${s.note ? `<div class="stop-note">${s.note}</div>` : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  daysEl.appendChild(card);
+  
+  // Map layer group
+  const layerGroup = L.layerGroup();
+  
+  // Route polyline
+  const coords = day.stops.map(s => [s.lat, s.lng]);
+  const polyline = L.polyline(coords, {
+    color: day.color, weight: 3, opacity: 0.8, dashArray: di === 6 ? '5,8' : null
+  }).addTo(layerGroup);
+  
+  // Route label at midpoint
+  if (coords.length >= 2) {
+    const mid = Math.floor(coords.length / 2);
+    const labelMarker = L.marker(coords[mid], {
+      icon: L.divIcon({
+        className: 'route-label',
+        html: `<span style="background:${day.color};padding:2px 8px;border-radius:10px;">${day.label}</span>`,
+        iconSize: [60, 20], iconAnchor: [30, 10]
+      })
+    }).addTo(layerGroup);
+  }
+  
+  // Stop markers
+  day.stops.forEach((stop, si) => {
+    const markerColor = day.color;
+    const svgIcon = `
+      <svg width="32" height="42" viewBox="0 0 32 42">
+        <path d="M16 0C7.164 0 0 7.164 0 16c0 12 16 26 16 26s16-14 16-26C32 7.164 24.836 0 16 0z" fill="${markerColor}" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="6" fill="#fff"/>
+        <text x="16" y="20" text-anchor="middle" font-size="10" fill="${markerColor}" font-weight="bold">${si + 1}</text>
+      </svg>`;
+    
+    const marker = L.marker([stop.lat, stop.lng], {
+      icon: L.divIcon({
+        className: 'custom-marker',
+        html: svgIcon,
+        iconSize: [32, 42],
+        iconAnchor: [16, 42],
+        popupAnchor: [0, -42]
+      })
+    }).addTo(layerGroup);
+    
+    marker.bindPopup(`
+      <b>${day.day}</b><br>
+      <b>${stop.name}</b><br>
+      ${stop.time}<br>
+      <span style="color:#8899aa;font-size:11px;">${stop.note}</span>
+    `);
+    
+    allMarkers.push({ marker, dayIndex: di });
+  });
+  
+  dayLayers.push(layerGroup);
+  if (di === 0) layerGroup.addTo(map);
+});
+
+// Card click handler - switch day
+document.querySelectorAll('.day-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const di = parseInt(header.dataset.day);
+    
+    // Toggle sidebar
+    document.querySelectorAll('.day-card').forEach(c => c.classList.remove('active'));
+    header.parentElement.classList.add('active');
+    
+    // Switch map layer
+    dayLayers.forEach(l => map.removeLayer(l));
+    dayLayers[di].addTo(map);
+    
+    // Fit bounds
+    const coords = days[di].stops.map(s => [s.lat, s.lng]);
+    if (coords.length === 1) {
+      map.setView(coords[0], 14);
+    } else {
+      map.fitBounds(L.latLngBounds(coords), { padding: [60, 60], maxZoom: 13 });
+    }
+  });
+});
+
+// Fit all on load
+const allCoords = days.flatMap(d => d.stops.map(s => [s.lat, s.lng]));
+map.fitBounds(L.latLngBounds(allCoords), { padding: [40, 40] });
+</script>
+</body>
+</html>

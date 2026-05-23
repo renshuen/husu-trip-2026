@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Marvis" xmlns="http://www.topografix.com/GPX/1/1">
+  <wpt lat="31.198" lon="121.326">
+    <name>上海虹桥T1</name>
+    <desc>6/1（周一） | 15:20 抵达 | MF8194 呼和浩特→上海</desc>
+  </wpt>
+  <wpt lat="31.279" lon="121.524">
+    <name>桔子酒店（北外滩新华医院店）</name>
+    <desc>6/1（周一） | 16:40 入住 | 控江路2061号 · 豪华家庭房</desc>
+  </wpt>
+  <wpt lat="31.252" lon="121.492">
+    <name>北外滩滨江</name>
+    <desc>6/1（周一） | 18:00-20:30 | 散步·对望陆家嘴夜景·晚餐</desc>
+  </wpt>
+  <rte>
+    <name>6/1（周一） - 上海</name>
+    <rtept lat="31.198" lon="121.326">
+      <name>上海虹桥T1</name>
+    </rtept>
+    <rtept lat="31.279" lon="121.524">
+      <name>桔子酒店（北外滩新华医院店）</name>
+    </rtept>
+    <rtept lat="31.252" lon="121.492">
+      <name>北外滩滨江</name>
+    </rtept>
+  </rte>
+  <wpt lat="31.279" lon="121.524">
+    <name>桔子酒店</name>
+    <desc>6/2（周二） | 08:15 出门 | 提早早餐出发</desc>
+  </wpt>
+  <wpt lat="30.913" lon="121.923">
+    <name>上海天文馆</name>
+    <desc>6/2（周二） | 10:50-15:30 | 临港·世界最大天文馆·4.5小时深度游·30元</desc>
+  </wpt>
+  <wpt lat="31.279" lon="121.524">
+    <name>桔子酒店</name>
+    <desc>6/2（周二） | 17:30 返回 | 轻松晚餐·早休息</desc>
+  </wpt>
+  <rte>
+    <name>6/2（周二） - 上海</name>
+    <rtept lat="31.279" lon="121.524">
+      <name>桔子酒店</name>
+    </rtept>
+    <rtept lat="30.913" lon="121.923">
+      <name>上海天文馆</name>
+    </rtept>
+    <rtept lat="31.279" lon="121.524">
+      <name>桔子酒店</name>
+    </rtept>
+  </rte>
+  <wpt lat="31.208" lon="121.468">
+    <name>田子坊</name>
+    <desc>6/3（周三） | 09:30-11:30 | 石库门弄堂·打浦桥站1号口</desc>
+  </wpt>
+  <wpt lat="31.227" lon="121.491">
+    <name>福佑门小商品市场</name>
+    <desc>6/3（周三） | 11:30-13:30 | 福佑路427号·豫园站1号口步行8分钟</desc>
+  </wpt>
+  <wpt lat="31.228" lon="121.4915">
+    <name>城隍庙</name>
+    <desc>6/3（周三） | 13:30-14:30 | 午餐·南翔小笼包</desc>
+  </wpt>
+  <wpt lat="31.236" lon="121.475">
+    <name>南京路步行街</name>
+    <desc>6/3（周三） | 15:00-17:00 | 上海最繁华商业街</desc>
+  </wpt>
+  <wpt lat="31.24" lon="121.49">
+    <name>外滩</name>
+    <desc>6/3（周三） | 18:30-20:30 | 历史建筑群·华灯初上</desc>
+  </wpt>
+  <rte>
+    <name>6/3（周三） - 上海</name>
+    <rtept lat="31.208" lon="121.468">
+      <name>田子坊</name>
+    </rtept>
+    <rtept lat="31.227" lon="121.491">
+      <name>福佑门小商品市场</name>
+    </rtept>
+    <rtept lat="31.228" lon="121.4915">
+      <name>城隍庙</name>
+    </rtept>
+    <rtept lat="31.236" lon="121.475">
+      <name>南京路步行街</name>
+    </rtept>
+    <rtept lat="31.24" lon="121.49">
+      <name>外滩</name>
+    </rtept>
+  </rte>
+  <wpt lat="31.253" lon="121.455">
+    <name>上海站</name>
+    <desc>6/4（周四） | 10:00 出发 | G字头高铁→苏州·约30分钟·约35元</desc>
+  </wpt>
+  <wpt lat="31.319" lon="120.596">
+    <name>奇遇派空中度假庭院</name>
+    <desc>6/4（周四） | 约12:00 | 山塘街石路地铁站店·入住小憩</desc>
+  </wpt>
+  <wpt lat="31.312" lon="120.58">
+    <name>寒山寺/枫桥</name>
+    <desc>6/4（周四） | 14:00-16:00 | 打车约20元</desc>
+  </wpt>
+  <wpt lat="31.336" lon="120.576">
+    <name>虎丘</name>
+    <desc>6/4（周四） | 16:30-18:00 | 打车约15元·淡季60元</desc>
+  </wpt>
+  <wpt lat="31.319" lon="120.601">
+    <name>山塘街</name>
+    <desc>6/4（周四） | 18:30-20:30 | 画舫水巷·苏帮菜晚宴·步行即到</desc>
+  </wpt>
+  <rte>
+    <name>6/4（周四） - 上海→苏州</name>
+    <rtept lat="31.253" lon="121.455">
+      <name>上海站</name>
+    </rtept>
+    <rtept lat="31.319" lon="120.596">
+      <name>奇遇派空中度假庭院</name>
+    </rtept>
+    <rtept lat="31.312" lon="120.58">
+      <name>寒山寺/枫桥</name>
+    </rtept>
+    <rtept lat="31.336" lon="120.576">
+      <name>虎丘</name>
+    </rtept>
+    <rtept lat="31.319" lon="120.601">
+      <name>山塘街</name>
+    </rtept>
+  </rte>
+  <wpt lat="31.325" lon="120.63">
+    <name>拙政园</name>
+    <desc>6/5（周五） | 09:00-11:30 | 中国四大名园之首·旺季80元·打车约12元</desc>
+  </wpt>
+  <wpt lat="31.3255" lon="120.6305">
+    <name>苏州博物馆</name>
+    <desc>6/5（周五） | 12:00-14:30 | 步行5分钟·贝聿铭设计·免费</desc>
+  </wpt>
+  <wpt lat="31.318" lon="120.635">
+    <name>平江路</name>
+    <desc>6/5（周五） | 15:00-17:30 | 漫步·临水茶馆·碧螺春+苏式糕点</desc>
+  </wpt>
+  <wpt lat="31.315" lon="120.638">
+    <name>耦园 / 狮子林</name>
+    <desc>6/5（周五） | 18:00-20:00 | 赏假山·晚餐·步行可达</desc>
+  </wpt>
+  <rte>
+    <name>6/5（周五） - 苏州</name>
+    <rtept lat="31.325" lon="120.63">
+      <name>拙政园</name>
+    </rtept>
+    <rtept lat="31.3255" lon="120.6305">
+      <name>苏州博物馆</name>
+    </rtept>
+    <rtept lat="31.318" lon="120.635">
+      <name>平江路</name>
+    </rtept>
+    <rtept lat="31.315" lon="120.638">
+      <name>耦园 / 狮子林</name>
+    </rtept>
+  </rte>
+  <wpt lat="31.317" lon="120.592">
+    <name>留园 / 西园寺</name>
+    <desc>6/6（周六） | 09:00-11:30 | 礼佛祈福·打车约15元·留园55元</desc>
+  </wpt>
+  <wpt lat="31.313" lon="120.623">
+    <name>观前街</name>
+    <desc>6/6（周六） | 12:00-17:30 | 苏帮菜午餐+伴手礼采购</desc>
+  </wpt>
+  <wpt lat="31.332" lon="120.606">
+    <name>苏州站</name>
+    <desc>6/6（周六） | 约18:00 出发 | G字头高铁返沪·约30分钟</desc>
+  </wpt>
+  <wpt lat="31.253" lon="121.455">
+    <name>上海站</name>
+    <desc>6/6（周六） | 约19:00 抵达 | </desc>
+  </wpt>
+  <wpt lat="31.135" lon="121.79">
+    <name>雲和夜泊酒店（浦东国际机场店）</name>
+    <desc>6/6（周六） | 约20:00-21:00 | 秋亭路128弄·打车约60-80分钟·180-220元</desc>
+  </wpt>
+  <rte>
+    <name>6/6（周六） - 苏州→上海</name>
+    <rtept lat="31.317" lon="120.592">
+      <name>留园 / 西园寺</name>
+    </rtept>
+    <rtept lat="31.313" lon="120.623">
+      <name>观前街</name>
+    </rtept>
+    <rtept lat="31.332" lon="120.606">
+      <name>苏州站</name>
+    </rtept>
+    <rtept lat="31.253" lon="121.455">
+      <name>上海站</name>
+    </rtept>
+    <rtept lat="31.135" lon="121.79">
+      <name>雲和夜泊酒店（浦东国际机场店）</name>
+    </rtept>
+  </rte>
+  <wpt lat="31.135" lon="121.79">
+    <name>雲和夜泊酒店</name>
+    <desc>6/7（周日） | 08:30-10:00 | 悠闲早餐</desc>
+  </wpt>
+  <wpt lat="31.144" lon="121.808">
+    <name>浦东机场T1</name>
+    <desc>6/7（周日） | 10:50 抵达 | 打车约20分钟·40-50元·FM865 13:40→吉隆坡</desc>
+  </wpt>
+  <rte>
+    <name>6/7（周日） - 上海→吉隆坡</name>
+    <rtept lat="31.135" lon="121.79">
+      <name>雲和夜泊酒店</name>
+    </rtept>
+    <rtept lat="31.144" lon="121.808">
+      <name>浦东机场T1</name>
+    </rtept>
+  </rte>
+</gpx>
